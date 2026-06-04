@@ -3,6 +3,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace MebelOrg
 {
@@ -18,7 +19,6 @@ namespace MebelOrg
             InitializeComponent();
             isGuest = isGuestMode;
 
-            // Скрываем кнопки для гостя
             if (isGuest)
             {
                 btnAdd.Visibility = Visibility.Collapsed;
@@ -28,6 +28,7 @@ namespace MebelOrg
 
             LoadTable("Товары");
         }
+
 
         void LoadTable(string tableName)
         {
@@ -63,14 +64,13 @@ namespace MebelOrg
         {
             if (isGuest) { MessageBox.Show("Гостям недоступно"); return; }
 
-            // Создаем пустую строку для добавления
             var newRow = currentDataTable.NewRow();
             var editWindow = new EditWindow(currentDataTable, currentTableName, null);
             editWindow.Owner = this;
 
             if (editWindow.ShowDialog() == true)
             {
-                LoadTable(currentTableName); // Обновляем таблицу
+                LoadTable(currentTableName);
                 MessageBox.Show("Запись успешно добавлена!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
@@ -86,7 +86,6 @@ namespace MebelOrg
                 return;
             }
 
-            // Получаем выбранную строку
             DataRowView selectedRow = (DataRowView)dgvData.SelectedItem;
             DataRow editingRow = selectedRow.Row;
 
@@ -95,11 +94,12 @@ namespace MebelOrg
 
             if (editWindow.ShowDialog() == true)
             {
-                LoadTable(currentTableName); // Обновляем таблицу
+                LoadTable(currentTableName);
                 MessageBox.Show("Запись успешно обновлена!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
+  
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
             if (isGuest) { MessageBox.Show("Гостям недоступно"); return; }
@@ -111,7 +111,6 @@ namespace MebelOrg
                 return;
             }
 
-            // Подтверждение удаления
             var result = MessageBox.Show("Вы уверены, что хотите удалить эту запись?\nЭто действие нельзя отменить!",
                 "Подтверждение удаления", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
@@ -122,7 +121,6 @@ namespace MebelOrg
                     DataRowView selectedRow = (DataRowView)dgvData.SelectedItem;
                     DataRow deletingRow = selectedRow.Row;
 
-                    // Получаем имя первичного ключа (первый столбец)
                     string primaryKeyColumn = currentDataTable.Columns[0].ColumnName;
                     object idValue = deletingRow[primaryKeyColumn];
 
@@ -130,10 +128,8 @@ namespace MebelOrg
                     {
                         conn.Open();
 
-                        // Проверяем, есть ли связанные записи (для таблицы Заказы)
                         if (currentTableName == "ПунктыВыдачи")
                         {
-                            // Проверяем, есть ли заказы с этим пунктом выдачи
                             string checkQuery = "SELECT COUNT(*) FROM Заказы WHERE Адрес_пункта_выдачи = @id";
                             using (SqlCommand checkCmd = new SqlCommand(checkQuery, conn))
                             {
@@ -149,7 +145,6 @@ namespace MebelOrg
                         }
                         else if (currentTableName == "Товары")
                         {
-                            // Проверяем, есть ли заказы с этим товаром
                             string checkQuery = "SELECT COUNT(*) FROM СоставЗаказа WHERE Артикул_товара = @id";
                             using (SqlCommand checkCmd = new SqlCommand(checkQuery, conn))
                             {
@@ -164,7 +159,6 @@ namespace MebelOrg
                             }
                         }
 
-                        // Удаляем запись
                         string query = $"DELETE FROM {currentTableName} WHERE {primaryKeyColumn} = @id";
                         using (SqlCommand cmd = new SqlCommand(query, conn))
                         {
@@ -187,6 +181,8 @@ namespace MebelOrg
                 {
                     MessageBox.Show($"Ошибка при удалении:\n{ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+
+
             }
         }
     }
