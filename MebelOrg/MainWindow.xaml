@@ -1,0 +1,30 @@
+﻿<Window x:Class="MebelOrg.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ООО «МебельОрг» - Авторизация" Height="200" Width="300"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Логин:" VerticalAlignment="Center"/>
+        <TextBox x:Name="txtLogin" Grid.Row="0" Grid.Column="1" Margin="0,5"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Пароль:" VerticalAlignment="Center"/>
+        <PasswordBox x:Name="txtPassword" Grid.Row="1" Grid.Column="1" Margin="0,5"/>
+
+        <Button x:Name="btnLogin" Grid.Row="2" Grid.Column="1" Content="Войти" 
+                Width="100" HorizontalAlignment="Left" Margin="0,10" Click="BtnLogin_Click"/>
+
+        <Button x:Name="btnGuest" Grid.Row="3" Grid.Column="1" Content="Войти как гость" 
+                Width="100" HorizontalAlignment="Left" Click="BtnGuest_Click"/>
+    </Grid>
+</Window>
